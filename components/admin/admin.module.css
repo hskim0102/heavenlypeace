@@ -1,0 +1,26 @@
+.todo li, .rows > li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; min-height: 60px; padding: 10px 0; border-top: 1px solid var(--line); }
+.todo li:last-child, .rows > li:last-child { border-bottom: 1px solid var(--line); }
+.todo a { margin-left: auto; }
+.grow { flex: 1 1 260px; min-width: 0; line-height: 1.55; }
+.grow b { font-weight: 600; margin-right: 10px; }
+.grow small { display: block; color: var(--ink-soft); font-size: var(--text-sub); }
+.acts { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.acts select { width: auto; min-height: 44px; padding-block: 6px; }
+.status { width: 100%; }
+.status:not(:has(:global(.on), [role="alert"]:not(:empty))) { display: contents; }
+.sec { margin-top: 48px; }
+.sec > h2 { margin-bottom: 12px; }
+.search { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.search :global(.input) { flex: 1 1 200px; min-width: 0; width: auto; min-height: 44px; }
+.set { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+.set:first-of-type { border-top: 0; padding-top: 0; }
+.set > div:first-child p { color: var(--ink-soft); font-size: var(--text-sub); margin-top: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.worship { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+.worship legend { font-weight: 600; float: left; width: 100%; }
+.worship:first-child { border-top: 0; padding-top: 0; }
+.sticky { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 20px; padding: 14px 0; background: var(--paper); border-top: 1px solid var(--line); }
+.sticky > p { margin-right: auto; }
+.date { font: 600 1.0625rem/1.5 var(--sans); min-width: 7.5rem; }
+.url { overflow-wrap: anywhere; padding: 14px; background: var(--sky); border-radius: var(--radius); user-select: all; }
+@media (max-width: 47.99875em) { .set { grid-template-columns: minmax(0, 1fr); } .pair { grid-template-columns: minmax(0, 1fr); } .grow { flex-basis: 100%; } .date { min-width: 0; } }

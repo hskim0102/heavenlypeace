@@ -1,0 +1,28 @@
+.form { display: grid; gap: 24px; }
+.field { min-width: 0; }
+.field > label:not(.check), .field > legend, .label { display: block; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.field .hint { color: var(--ink-soft); font-size: var(--text-sub); line-height: 1.6; margin: -4px 0 8px; }
+.input { display: block; width: 100%; min-height: 52px; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+textarea.input { min-height: 7.5rem; resize: vertical; line-height: 1.7; }
+select.input { appearance: none; padding-right: 40px; background: #fff linear-gradient(45deg, transparent 50%, var(--key) 50%) calc(100% - 21px) 50%/6px 6px no-repeat; background-image: linear-gradient(45deg, transparent 50%, var(--key) 50%), linear-gradient(-45deg, transparent 50%, var(--key) 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; }
+.input:hover { border-color: var(--key); }
+.input:focus-visible { outline-offset: 1px; }
+.input[aria-invalid="true"] { border: 2px solid var(--error); padding: 10px 13px; }
+.input[readonly], .input:disabled { background: var(--sky); color: var(--disabled-ink); border-color: var(--line); }
+.status { position: absolute; }
+.status.on { position: static; }
+.err { color: var(--error); margin-top: 8px; font-weight: 500; }
+.withbtn { position: relative; }
+.withbtn .input { padding-right: 72px; }
+.withbtn button { position: absolute; right: 4px; top: 4px; min-height: 44px; min-width: 56px; border: 0; background: none; color: var(--key); font-weight: 600; }
+.check { display: flex; gap: 12px; align-items: center; min-height: var(--tap); cursor: pointer; font-weight: 500; }
+.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--key); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; cursor: pointer; }
+.choices input { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); margin: 0; opacity: 0; cursor: pointer; }
+.choices label:has(:checked) { background: var(--key); border-color: var(--key); color: #fff; font-weight: 600; }
+.choices label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.acts.end { justify-content: flex-end; }
+@supports not selector(:has(a)) { .choices input { position: static; width: 20px; height: 20px; opacity: 1; margin-right: 8px; } }
+@media (max-width: 47.99875em) { .acts.wide > .btn { width: 100%; } }

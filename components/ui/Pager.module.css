@@ -1,0 +1,4 @@
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 28px; }
+.pager a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius); color: var(--ink-soft); padding: 0 6px; }
+.pager a:hover { background: var(--sky); color: var(--key); }
+.pager a[aria-current] { color: var(--key); font-weight: 700; box-shadow: inset 0 -2px var(--key); border-radius: 0; }

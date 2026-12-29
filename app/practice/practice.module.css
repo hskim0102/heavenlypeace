@@ -1,0 +1,8 @@
+.list li { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: 8px 48px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list h2 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.2; letter-spacing: -0.06em; }
+.list a { transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); display: inline-block; }
+.list a::after { content: ""; position: absolute; inset: 0; }
+.list li:hover a { color: var(--link); translate: 12px 0; }
+.list p { font-size: 1.125rem; line-height: 1.85; max-width: 34em; }
+@media (max-width: 47.99875em) { .list li { grid-template-columns: minmax(0, 1fr); padding: 20px 0; } }

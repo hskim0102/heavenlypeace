@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1420 200 1040 480" width="1040" height="480"><defs><filter id="fmr" x="1420" y="200" width="1040" height="480" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="18" result="s"/>
+<feTurbulence type="turbulence" baseFrequency=".008 .008" numOctaves="5" seed="8" result="n"/>
+<feComposite in="s" in2="n" operator="arithmetic" k2="1" k3="1.3" k4="-0.612" result="d"/>
+<feComposite in="d" in2="s" operator="arithmetic" k1="1.5" result="m"/>
+<feComponentTransfer in="m" result="a"><feFuncA type="linear" slope="6" intercept="-.6"/></feComponentTransfer>
+<feGaussianBlur in="a" stdDeviation="2.6" result="a2"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="31" result="s2"/>
+<feComposite in="s2" in2="n" operator="arithmetic" k2=".55" k3="0.42" result="h0"/>
+<feGaussianBlur in="h0" stdDeviation="11" result="h"/>
+<feDiffuseLighting in="h" surfaceScale="78" diffuseConstant="1.14" lighting-color="#fff" result="lit"><feDistantLight azimuth="262" elevation="52"/></feDiffuseLighting>
+<feGaussianBlur in="lit" stdDeviation="6" result="lit"/>
+<feComponentTransfer in="lit" result="c"><feFuncR type="table" tableValues="0.788 0.788 0.845 0.902 0.951 1.000"/><feFuncG type="table" tableValues="0.890 0.890 0.920 0.949 0.975 1.000"/><feFuncB type="table" tableValues="0.902 0.902 0.927 0.953 0.976 1.000"/></feComponentTransfer>
+<feComposite in="c" in2="a2" operator="in"/></filter></defs><g filter="url(#fmr)" opacity="1"><circle cx="1622" cy="534" r="45"/><circle cx="1725" cy="506" r="72"/><circle cx="1827" cy="509" r="69"/><circle cx="1930" cy="464" r="116"/><circle cx="1925" cy="498" r="105"/><circle cx="2033" cy="458" r="122"/><circle cx="2007" cy="493" r="111"/><circle cx="2135" cy="486" r="93"/><circle cx="2132" cy="513" r="84"/><circle cx="2238" cy="501" r="78"/></g></svg>
