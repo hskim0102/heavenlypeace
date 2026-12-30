@@ -76,6 +76,42 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .title h1 { min-width: 0; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.045em; }
 .title .btn { flex: none; }
 
+/* 하늘 사진: 부모에 position과 isolation을 준다 */
+/* 바탕색은 사진이 늦게 떠도 흰 글자가 읽히게 한다 */
+.sky { position: absolute; inset: 0; z-index: -1; background: #35538c; }
+.sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 80%; }
+.kicker { align-self: flex-start; width: fit-content; padding: 2px 12px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; font-size: var(--text-sub); line-height: 1.6; letter-spacing: -0.01em; }
+
+.with-sky .banner { position: relative; isolation: isolate; overflow: clip; margin-inline: var(--inset); border-radius: var(--radius-lg); color: #fff; background: #24508f; --focus: #fff; }
+.with-sky .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff 10%, #5b679c 72%); mix-blend-mode: multiply; }
+.with-sky .sky img { object-position: 50% 62%; }
+.with-sky .wrap { padding-inline: calc(var(--gutter) - var(--inset)); max-width: calc(var(--max) + var(--gutter) * 2 - var(--inset) * 2); }
+.with-sky .title { min-height: clamp(220px, 32vw, 400px); padding-block: clamp(28px, 4vw, 56px); }
+.with-sky h1 { color: inherit; }
+.with-sky .kicker { margin-bottom: 12px; }
+.with-sky .btn { background: #fff; border-color: #fff; color: var(--ink); }
+.with-sky .btn:hover { background: #e6eef8; border-color: #e6eef8; }
+.with-sky + * { margin-top: clamp(32px, 5vw, 72px); }
+
+/* 사진 칸 */
+.tiles { display: grid; gap: clamp(12px, 1.6vw, 20px); }
+.tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(220px, 24vw, 300px); padding: clamp(20px, 2.4vw, 32px); border-radius: var(--radius-lg); color: #fff; background: #1c2f57; }
+.tile .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff 8%, #55608f 62%, #465080); mix-blend-mode: multiply; }
+.tile .sky img { transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tile:hover .sky img { scale: 1.06; }
+.tile :is(h2, h3) { color: inherit; margin-top: 10px; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.35; }
+.tile a::after { content: ""; position: absolute; inset: 0; }
+.tile a:focus-visible { outline: none; }
+.tile a:focus-visible::after { outline: 3px solid #fff; outline-offset: -8px; border-radius: calc(var(--radius-lg) - 6px); }
+.tile .by { margin-top: 6px; font-size: var(--text-sub); }
+
+/* 맨 위로. 스크롤 효과를 쓸 수 있을 때만 motion.css가 보인다(첫 화면에서는 숨어 있어야 하므로) */
+.to-top { display: none; position: fixed; right: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2vw, 32px); z-index: 15; border-radius: 50%; background: #fff; color: var(--link); box-shadow: var(--shadow); }
+.to-top:focus-visible { border-radius: 50%; }
+.to-top svg { display: block; }
+.to-top circle { stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
 /* 단 나눔 */
 .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr) 272px; gap: 0 48px; align-items: start; padding-block: 20px 96px; }
 .cols.two { grid-template-columns: 200px minmax(0, 1fr); }
@@ -97,5 +133,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .title { padding-block: 24px 24px; align-items: center; }
   .title .btn { min-height: 48px; padding-inline: 18px; }
   .cols, .pad { padding-block: 8px 64px; }
+  .tiles.three { grid-template-columns: minmax(0, 1fr); }
+  .with-sky .title { align-items: flex-end; }
 }
-@media print { .head, .skip, footer { display: none !important; } .top { padding-top: 0; } }
+@media print { .head, .skip, .to-top, footer { display: none !important; } .top { padding-top: 0; } }

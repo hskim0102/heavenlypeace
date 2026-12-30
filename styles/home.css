@@ -1,99 +1,158 @@
 /* 첫 화면. 여기까지만으로 완성된 정적 화면이다. 움직임은 모두 motion.css에 있다. */
-.sky { position: absolute; inset: 0; z-index: -1; }
-.sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+.home { --space: clamp(80px, 10vw, 152px); }
+.home h2 { font-size: var(--text-section); line-height: 1.25; }
+.head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 40px; margin-bottom: clamp(28px, 4vw, 56px); }
+.head-row p { color: var(--ink-soft); font-size: 1.125rem; }
 
+/* 1. 하늘 */
 .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; overflow: clip; color: #fff; background: #1f4f96; --focus: #fff; }
-/* 글자가 놓이는 왼쪽 위를 한 단계 눌러 대비를 지킨다 */
-.hero .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(97deg, rgba(8, 36, 86, 0.74), rgba(8, 36, 86, 0.56) 34%, transparent 74%); mask-image: linear-gradient(#000 60%, transparent 84%); }
-.hero-in { flex: 1; display: flex; flex-direction: column; padding-top: calc(var(--head) + clamp(28px, 9vh, 104px)); padding-bottom: clamp(20px, 3.4vh, 36px); }
+.flow { position: absolute; inset: 0; z-index: -1; }
+.flow .sky img { object-position: 50% 100%; }
+.flow video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity 1.4s; }
+.flow video.on { opacity: 1; }
+/* 글자가 놓이는 쪽의 하늘을 한 단계 눌러 대비를 지킨다 */
+.flow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(97deg, rgba(8, 36, 86, 0.74), rgba(8, 36, 86, 0.56) 34%, transparent 74%); mask-image: linear-gradient(#000 60%, transparent 84%); }
+.hero-in { flex: 1; display: flex; flex-direction: column; padding-top: calc(var(--head) + clamp(24px, 8vh, 96px)); padding-bottom: clamp(20px, 4vh, 44px); }
 .hero h1 { font-size: clamp(3rem, 7.6vw, 7.25rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.045em; }
 .hero h1.small { font-size: clamp(2.375rem, 5.8vw, 5.25rem); }
 .hero h1 span { display: block; }
-.hero .lead { margin-top: clamp(18px, 2.6vh, 28px); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.6; font-weight: 500; white-space: pre-line; max-width: 26em; }
-.hero .go { display: flex; flex-wrap: wrap; gap: 10px; margin-block: clamp(22px, 3.6vh, 36px) 28px; }
-.next { align-self: flex-start; margin-top: auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 18px; padding: 18px 26px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: var(--shadow); }
-.next small { font-size: var(--text-sub); font-weight: 600; color: var(--link); }
-.next b { font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.03em; }
-.next span { color: var(--ink-soft); }
+.hero .lead { margin-block: clamp(16px, 2.4vh, 28px) 28px; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.6; font-weight: 500; white-space: pre-line; max-width: 26em; }
+.quick { margin-top: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; --focus: #fff; }
+.quick a { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 136px; padding: 20px 24px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: var(--shadow); transition: background 0.25s, color 0.25s, translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.quick a:focus-visible { border-radius: 22px; }
+.quick a:hover { background: var(--key); color: #fff; translate: 0 -6px; }
+.quick small { font-size: var(--text-sub); font-weight: 600; color: var(--link); margin-bottom: auto; }
+.quick b { font-size: 1.125rem; font-weight: 650; letter-spacing: -0.03em; }
+.quick li:first-child b { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.4; }
+.quick span { color: var(--ink-soft); }
+.quick a:hover :is(small, span) { color: #dbe6f6; }
+.quick svg { width: 32px; height: 32px; margin-bottom: auto; fill: none; stroke: var(--link); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.quick a:hover svg { stroke: #fff; }
+.still { position: absolute; right: clamp(16px, 2vw, 32px); top: calc(var(--head) + 12px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(8, 36, 86, 0.5); }
+.still:focus-visible { border-radius: 50%; }
+.still .pause { width: 10px; height: 13px; border: solid #fff; border-width: 0 3px; }
+.still .play { margin-left: 3px; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: #fff; }
 
-.home h2 { font-size: var(--text-section); line-height: 1.25; }
-
-.sunday { padding-block: clamp(80px, 11vw, 168px) 0; }
+.sunday { padding-top: var(--space); }
 .sunday .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 64px; align-items: end; }
 
-.word { padding-top: clamp(80px, 11vw, 168px); scroll-margin-top: 0; }
-.word .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-.word .wrap.one { grid-template-columns: minmax(0, 1fr); }
-/* 구역 이름은 작게, 글 제목을 크게 */
-.home .word h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; color: var(--link); }
-.sermon h3 { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.28; letter-spacing: -0.04em; margin-top: 18px; }
-.sermon h3 a { display: inline-block; padding-block: 3px; }
-.sermon .by { margin-top: 16px; color: var(--ink-soft); }
-.sermon .ex { margin: 32px 0 20px; font-size: 1.1875rem; line-height: 1.8; max-width: 34em; color: var(--ink-verse); }
-.poem { padding: clamp(28px, 3.4vw, 48px); border-radius: var(--radius-lg); background: var(--sky); }
-.poem h3 { margin-top: 14px; font-size: 1.625rem; line-height: 1.4; }
-.poem h3 a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.verse { margin: 18px 0 24px; font-size: 1.25rem; font-weight: 500; line-height: 1.95; letter-spacing: -0.02em; color: var(--ink-verse); }
-.verse p + p { margin-top: 1.3em; }
+/* 2. 말씀 */
+.word { padding-top: var(--space); scroll-margin-top: 0; }
+.lead-tile { grid-template-columns: 7fr 5fr; grid-auto-rows: minmax(clamp(220px, 21vw, 300px), auto); }
+.lead-tile .tile:first-child { grid-row: span 2; }
+.lead-tile .tile:first-child h3 { font-size: clamp(1.875rem, 3.6vw, 3.125rem); line-height: 1.25; }
+.lead-tile .tile:first-child .sky::after { background: linear-gradient(#fff 24%, #55608f 66%, #465080); }
+.lead-tile .tile:nth-child(2):last-child { grid-row: span 2; }
+.lead-tile .tile:only-child { grid-column: 1 / -1; }
+.tile .ex { margin-top: 12px; max-width: 32em; line-height: 1.7; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.poem-band { margin-top: var(--space); padding-block: clamp(64px, 8vw, 120px); background: var(--sky); }
+.poem { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto auto 1fr; gap: 0 64px; }
+.home .poem h2 { font-size: 1.0625rem; font-weight: 600; color: var(--link); }
+.poem h3 { margin-top: 8px; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.35; }
+.poem .more { align-self: start; margin-top: 12px; }
+.verse { grid-column: 2; grid-row: 1 / span 3; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.9; letter-spacing: -0.03em; }
+.verse p + p { margin-top: 1.2em; }
 .verse p span { display: block; }
 
-.practice { margin-top: clamp(80px, 11vw, 168px); padding-block: clamp(24px, 4vw, 64px); container-type: inline-size; }
-.practice .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 28px 64px; }
-.practice .intro p { margin-top: 18px; font-size: 1.1875rem; line-height: 1.7; color: var(--ink-soft); }
-.practice a { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); border-bottom: 1px solid var(--line); }
-.practice b { font-size: clamp(3.25rem, 9.2cqw, 7.5rem); font-weight: 600; line-height: 1.24; letter-spacing: -0.05em; transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.practice a::after { content: ""; flex: none; width: clamp(24px, 3cqw, 40px); height: clamp(24px, 3cqw, 40px); background: currentColor; mask: var(--arrow) center / contain no-repeat; opacity: 0; translate: -16px 0; transition: opacity 0.3s, translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.practice a:is(:hover, :focus-visible) { color: var(--link); }
-.practice a:is(:hover, :focus-visible) b { translate: 14px 0; }
-.practice a:is(:hover, :focus-visible)::after { opacity: 1; translate: 0 0; }
+/* 3. 다섯 수련 */
+.practice { position: relative; isolation: isolate; overflow: clip; margin-top: var(--space); padding-block: clamp(72px, 9vw, 136px) var(--inset); background: var(--deep); color: #fff; --focus: #fff; }
+.poem-band + .practice { margin-top: 0; }
+.practice .intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; margin-bottom: clamp(32px, 5vw, 72px); }
+.practice h2, .practice .more { color: inherit; }
+.home .practice h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1.2; }
+.practice .more:hover { color: #a9c8ec; }
+/* 뒤에 흐르는 큰 글자. 테두리만 보이게 안쪽은 바탕색으로 덮는다 */
+.drift { position: absolute; z-index: -1; left: 0; top: clamp(8px, 2vw, 24px); font-size: clamp(8rem, 21vw, 21rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.05em; white-space: nowrap; color: var(--deep); -webkit-text-stroke: 3px #30447a; paint-order: stroke fill; user-select: none; }
+.panels { display: flex; gap: 8px; padding-inline: var(--inset); height: clamp(420px, 68svh, 640px); }
+.panels li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.panels li:is(:hover, :focus-within) { flex-grow: 2; }
+.panels a { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: clamp(18px, 2vw, 32px); border-radius: var(--radius-lg); background: #1c2f57; }
+.panels a:focus-visible { outline-offset: -8px; border-radius: var(--radius-lg); }
+.panels .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff 40%, #505b8b 84%); mix-blend-mode: multiply; }
+.panels .sky img { object-position: 50% 60%; }
+.panels b { font-size: clamp(2.25rem, 3.8vw, 3.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.05em; white-space: nowrap; }
+.panels .ex { margin-top: 6px; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 
-.days { padding-block: clamp(80px, 11vw, 168px) 0; }
-.days .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 64px; align-items: start; }
-.days .more { margin-top: 10px; }
-.days li { border-top: 1px solid var(--line); }
-.days li:last-child { border-bottom: 1px solid var(--line); }
-.days li a { display: grid; grid-template-columns: minmax(9rem, auto) 1fr auto; gap: 0 24px; align-items: baseline; padding: 24px 0; transition: color 0.2s; }
-.days li a:hover { color: var(--link); }
-.days time { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.days time small { font-size: var(--text-sub); font-weight: 500; letter-spacing: 0; margin-left: 8px; color: var(--ink-soft); }
-.days .t { font-size: 1.25rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.02em; }
-.days .p { color: var(--ink-soft); }
+/* 4. 일정 */
+.days { padding-top: var(--space); }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.week li { position: relative; display: flex; flex-direction: column; min-height: 156px; padding: 16px 18px; border-radius: 20px; background: var(--sky); }
+.week .wd { font-weight: 600; color: var(--ink-soft); }
+.week time { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.week .what { margin-top: auto; padding-top: 8px; font-size: var(--text-sub); font-weight: 600; line-height: 1.4; }
+.week .on { background: #dfeafb; }
+.week .on .what { color: #174fa5; }
+.week .now { background: var(--key); color: #fff; }
+.week .now .wd { color: #cfd9e6; }
+.coming { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 28px; }
+.coming a { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2px 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); transition: color 0.2s; }
+.coming a:hover { color: var(--link); }
+.coming time { grid-row: span 2; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.coming time b { font-size: 2rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.coming small { font-size: var(--text-sub); color: var(--ink-soft); }
+.coming .t { font-size: 1.1875rem; font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+.coming .p { grid-column: 2; color: var(--ink-soft); }
+.days .none { margin-top: 24px; }
 
-.visit { padding-block: clamp(80px, 11vw, 168px); }
-.visit .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 48px 96px; }
-.home .visit h2 { font-size: clamp(2.375rem, 5.4vw, 4.75rem); line-height: 1.22; letter-spacing: -0.045em; font-weight: 600; }
-.visit .say { margin-top: 24px; font-size: 1.1875rem; line-height: 1.75; max-width: 29em; color: var(--ink-soft); }
-.visit .go { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
-.visit .facts { align-self: end; }
+/* 5. 처음 오신 분 */
+.visit { padding-block: var(--space); }
+.visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 7vw, 112px); align-items: center; }
+.visit .pic { position: relative; isolation: isolate; overflow: clip; align-self: stretch; min-height: clamp(360px, 44vw, 600px); border-radius: var(--radius-lg); }
+.home .visit h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.22; letter-spacing: -0.045em; font-weight: 600; }
+.visit .say { margin-block: 20px 32px; font-size: 1.1875rem; line-height: 1.75; max-width: 29em; color: var(--ink-soft); }
+.visit .go { margin-top: 32px; }
 .visit .facts > div { grid-template-columns: 5rem 1fr; }
+.go { display: flex; flex-wrap: wrap; gap: 10px; }
 
+/* 6. 저녁 하늘의 말씀 */
 .dusk { position: relative; isolation: isolate; overflow: clip; margin-inline: var(--inset); border-radius: var(--radius-lg); color: #fff; background: #4c4872; }
 .dusk .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(28, 26, 66, 0.55), rgba(28, 26, 66, 0.5) 48%, transparent 72%); }
 .dusk .wrap { min-height: clamp(520px, 92svh, 860px); padding-top: clamp(72px, 15vh, 150px); text-align: center; }
 .dusk blockquote { font-size: clamp(1.75rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.04em; white-space: pre-line; text-wrap: balance; }
 .dusk cite { display: block; margin-top: 20px; font-style: normal; font-weight: 500; }
 
+.members { padding-block: clamp(64px, 8vw, 120px); }
+.members .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 64px; }
+.members p { margin-top: 10px; font-size: 1.125rem; color: var(--ink-soft); }
+
+@media (max-width: 63.99875em) {
+  .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick li:first-child { grid-column: 1 / -1; }
+  .quick a { min-height: 112px; }
+}
 @media (max-width: 56.24875em) {
-  .word .wrap, .practice .wrap, .days .wrap, .visit .wrap, .sunday .wrap { grid-template-columns: minmax(0, 1fr); }
-  .practice b { font-size: clamp(3.25rem, 17cqw, 6.5rem); }
+  .visit .wrap, .sunday .wrap, .poem { grid-template-columns: minmax(0, 1fr); }
+  .poem { display: flex; flex-direction: column; }
+  .verse { margin-block: 20px 8px; }
+  .visit .pic { min-height: 0; aspect-ratio: 4 / 3; }
+  .panels { flex-direction: column; height: auto; }
+  .panels li { flex: none; }
+  .panels a { min-height: 148px; }
+  .panels .sky::after { background: linear-gradient(90deg, #56628f 20%, #fff 80%); }
+  /* 이레를 옆으로 밀어 본다. 하루의 끝이 걸쳐 보여 더 있음을 알린다 */
+  .week { grid-template-columns: repeat(7, minmax(7.5rem, 1fr)); margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .week li { scroll-snap-align: start; min-height: 140px; }
+  .coming { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 47.99875em) {
-  .hero .sky::after { background: linear-gradient(rgba(8, 36, 86, 0.2), rgba(8, 36, 86, 0.46) 48%, transparent 70%); mask-image: none; }
+  .flow::after { background: linear-gradient(rgba(8, 36, 86, 0.2), rgba(8, 36, 86, 0.46) 48%, transparent 70%); mask-image: none; }
   .hero-in { padding-top: calc(var(--head) + 6vh); }
   .hero h1 { font-size: clamp(2rem, 11vw, 4.75rem); }
-  .hero .go .btn { min-height: 48px; padding-inline: 20px; }
-  .next { align-self: stretch; padding: 16px 20px; }
-  .next small { width: 100%; }
-  .sermon .ex { font-size: 1.0625rem; margin: 22px 0 12px; }
-  .verse { font-size: 1.125rem; }
-  .practice .intro p, .visit .say { font-size: 1.0625rem; margin-top: 14px; }
-  .days li a { grid-template-columns: minmax(6.5rem, auto) 1fr; gap: 2px 12px; padding: 18px 0; }
-  .days time, .days .t { font-size: 1.0625rem; }
-  .days .p { grid-column: 2; }
-  .visit .go .btn { width: 100%; }
+  .hero h1.small { font-size: clamp(1.75rem, 8.6vw, 3.5rem); }
+  .quick { gap: 8px; }
+  .quick a { padding: 14px 16px; border-radius: 18px; min-height: 96px; }
+  .quick b { font-size: 1rem; }
+  .quick li:first-child small { margin-bottom: 4px; }
+  .quick svg { width: 26px; height: 26px; margin-bottom: 8px; }
+  .still { top: calc(var(--head) + 4px); }
+  .lead-tile { grid-template-columns: minmax(0, 1fr); }
+  .lead-tile .tile:first-child { min-height: 340px; }
+  .visit .say { font-size: 1.0625rem; }
+  .visit .go .btn, .members .go, .members .go .btn { width: 100%; }
   .dusk .wrap { min-height: 560px; }
 }
 /* 낮은 화면에서는 글자가 구름 위까지 내려온다 */
 @media (max-height: 41em) {
-  .hero .sky::after { background: rgba(8, 36, 86, 0.68); mask-image: none; }
+  .flow::after { background: rgba(8, 36, 86, 0.68); mask-image: none; }
 }

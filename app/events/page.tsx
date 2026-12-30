@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   const siblings = chrome.menu.find((g) => g.key === 'together')?.items.filter((i) => i.href !== '/events') ?? []
   return (
     <>
-      <PageTop title="일정" />
+      <PageTop title="일정" group="함께" scene="day" />
       <div className="wrap cols two">
         <BoardNav boards={siblings.map((i) => ({ slug: i.href, name: i.label, href: i.href }))} current="/events" home={GROUP.together.home} label="함께 게시판" />
         <EventsView key={`${data.month}-${data.openId ?? ''}`} data={data} />

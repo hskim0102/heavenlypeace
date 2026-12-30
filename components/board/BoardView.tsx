@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { BoardPage, Role } from '@/lib/contracts'
 import { PageTop } from '@/components/site/PageTop'
+import { boardScene } from '@/components/site/scenes'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Pager } from '@/components/ui/Pager'
 import { ProseOrWait } from '@/components/ui/ProseOrWait'
@@ -17,7 +18,7 @@ export function BoardView({ data, role }: { data: BoardPage; role: Role }) {
   const nanum = board.group === 'nanum'
   return (
     <>
-      <PageTop title={board.name}
+      <PageTop title={board.name} group={group.label} scene={boardScene(board.group, board.slug)}
         action={data.canRead && data.canWrite ? <Link className="btn" href={`${base}/write`}>글쓰기</Link> : undefined} />
       <div className="wrap cols two">
         <BoardNav boards={siblings} current={base} home={group.home} label={`${group.label} 게시판`} />

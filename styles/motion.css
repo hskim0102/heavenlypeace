@@ -10,6 +10,15 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
+  /* 처음 한 번만: 문장이 줄마다 올라오고 바로가기가 뒤따른다 */
+  @keyframes arrive { from { opacity: 0; translate: 0 0.5em; } }
+  .hero h1 span, .hero .quick li, .banner h1 { animation: arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero h1 span:nth-child(2) { animation-delay: 0.14s; }
+  .hero .quick li { animation-delay: 0.36s; }
+  .hero .quick li:nth-child(2) { animation-delay: 0.44s; }
+  .hero .quick li:nth-child(3) { animation-delay: 0.52s; }
+  .hero .quick li:nth-child(4) { animation-delay: 0.6s; }
+
   @supports (animation-timeline: view()) and (animation-range: entry) and (overflow: clip) {
     @keyframes head-up { to { translate: 0 calc(var(--head-shift) * -1); } }
     @keyframes head-ink { from { color: #fff; } }
@@ -18,7 +27,12 @@
     @keyframes zoom { from { scale: 1.12; } }
     @keyframes sink { to { translate: 0 14vh; } }
     @keyframes rise { to { translate: 0 -9vh; opacity: 0.2; } }
-    @keyframes darken { from { color: #87929d; } }
+    @keyframes reveal { from { opacity: 0; translate: 0 56px; } }
+    @keyframes unroll { from { clip-path: inset(100% 0 0 round var(--radius-lg)); } to { clip-path: inset(0 round var(--radius-lg)); } }
+    @keyframes pan { from { scale: 1.18; translate: 0 -5%; } to { scale: 1.18; translate: 0 5%; } }
+    @keyframes drift { from { translate: 12vw 0; } to { translate: -62% 0; } }
+    @keyframes ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
     @keyframes verse { from { opacity: 0.55; } }
     @keyframes widen { from { clip-path: inset(9% 12% 9% 12% round var(--radius-lg)); } to { clip-path: inset(0 round var(--radius-lg)); } }
     @keyframes progress { from { transform: scaleX(0); } }
@@ -29,28 +43,36 @@
     body:has(.hero) .head { animation: head-up linear both, head-ink linear both; animation-timeline: scroll(root); animation-range: 0px 120px, 10px 60px; }
 
     /* 2. 첫 화면: 하늘은 천천히 가라앉고 문장은 먼저 떠오른다. 끝에서 둥근 창이 된다 */
-    .hero { view-timeline: --hero y; animation: frame linear both; animation-timeline: --hero; animation-range: exit 0% exit 45%; }
-    .hero .sky { animation: sink linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-    .hero h1, .hero .lead, .hero .go { animation: rise linear both; animation-timeline: --hero; animation-range: exit 12% exit 78%; }
+    .hero { view-timeline: --hero y; view-timeline-inset: 0px; animation: frame linear both; animation-timeline: --hero; animation-range: exit 0% exit 45%; }
+    .flow { animation: sink linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero h1, .hero .lead { animation: rise linear both; animation-timeline: --hero; animation-range: exit 12% exit 78%; }
 
-    /* 3. 시: 한 줄씩 짙어진다 */
+    /* 3. 글과 사진이 차례로 떠오른다 */
+    .rise, .tiles > .tile { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .rise:focus-within, .tiles > .tile:focus-within { animation: none; }
     .verse span { animation: verse linear both; animation-timeline: view(); animation-range: cover 12% cover 34%; }
 
-    /* 4. 다섯 수련: 낱말이 차례로 짙어진다 */
-    .practice li { animation: darken linear both; animation-timeline: view(); animation-range: cover 24% cover 40%; }
-    .practice li:focus-within { animation: none; }
-    /* 넓은 화면에서는 한 화면만큼 머문다 */
-    @media (min-width: 56.25em) and (min-height: 620px) {
-      .practice.five { height: 200svh; padding-block: 0; container-type: normal; view-timeline: --path y; }
-      .practice.five .wrap { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: 56px; }
-      .practice.five b { font-size: min(7.5rem, 9.2vw, 13.2svh); }
-      .practice.five li { animation-timeline: --path; }
-      .practice.five li:nth-child(1) { animation-range: entry 82% entry 96%; }
-      .practice.five li:nth-child(2) { animation-range: contain 4% contain 16%; }
-      .practice.five li:nth-child(3) { animation-range: contain 22% contain 34%; }
-      .practice.five li:nth-child(4) { animation-range: contain 40% contain 52%; }
-      .practice.five li:nth-child(5) { animation-range: contain 58% contain 70%; }
+    /* 4. 다섯 수련: 큰 글자가 옆으로 흐르고, 다섯 하늘이 새벽부터 차례로 올라온다 */
+    .practice { view-timeline: --day y; }
+    .drift { animation: drift linear both; animation-timeline: --day; }
+    .panels { view-timeline: --panels y; }
+    .panels a { animation: unroll linear both; animation-timeline: --panels; animation-range: entry 5% entry 60%; }
+    .panels li:nth-child(2) a { animation-range: entry 15% entry 70%; }
+    .panels li:nth-child(3) a { animation-range: entry 25% entry 80%; }
+    .panels li:nth-child(4) a { animation-range: entry 35% entry 90%; }
+    .panels li:nth-child(5) a { animation-range: entry 45% entry 100%; }
+    .panels a:focus-visible { animation: none; }
+    @media (max-width: 56.24875em) {
+      .panels a, .panels li:nth-child(n) a { animation-timeline: view(); animation-range: entry 0% entry 100%; }
     }
+
+    .visit .pic { view-timeline: --pic y; }
+    .visit .pic .sky { animation: pan linear both; animation-timeline: --pic; }
+    .with-sky .banner { view-timeline: --banner y; view-timeline-inset: 0px; }
+    .with-sky .banner .sky { animation: sink linear both; animation-timeline: --banner; animation-range: exit 0% exit 100%; }
+
+    .to-top { display: block; animation: show linear both; animation-timeline: scroll(root); animation-range: 40vh 70vh; }
+    .to-top circle { animation: ring linear both; animation-timeline: scroll(root); }
 
     /* 5. 끝: 저녁 하늘의 창이 활짝 열린다 */
     .dusk { view-timeline: --dusk y; animation: widen linear both; animation-timeline: --dusk; animation-range: entry 10% entry 90%; }

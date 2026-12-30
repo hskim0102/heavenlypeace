@@ -9,7 +9,7 @@ import { boardHref, introExcerpt, listBoards, loadRows, readable, type Board } f
 import { listUpcomingPublic } from '@/lib/events/service'
 import { canReadIntro, isMember, type Actor } from '@/lib/permissions'
 import { toPhoto } from '@/lib/storage/files'
-import { nextSunday, nextWeekday } from '@/lib/time'
+import { kstDate, nextSunday, nextWeekday } from '@/lib/time'
 import { readSettingFiles, readSettings, type Settings } from './settings'
 
 export const CHURCH_NAME = '하늘평화교회'
@@ -28,8 +28,8 @@ export function buildMenu(actor: Actor, all: Board[]): MenuGroup[] {
   ]
 }
 
-async function churchInfo(ctx: Ctx, { contact }: Settings): Promise<ChurchInfo> {
-  const { logo } = await readSettingFiles(ctx.db)
+async function churchInfo(ctx: Ctx, { contact }: Settings, files = readSettingFiles(ctx.db)): Promise<ChurchInfo> {
+  const { logo } = await files
   return {
     name: CHURCH_NAME,
     ...(contact.address && { address: contact.address }), ...(contact.phone && { phone: contact.phone }),
@@ -55,15 +55,12 @@ export async function getPractices(ctx: Ctx): Promise<PracticeItem[]> {
 }
 
 export async function getHome(ctx: Ctx): Promise<HomeData> {
-  const settings = await readSettings(ctx.db)
-  const all = await listBoards(ctx)
-  const open = readable(ctx.actor, all)
-  const newest = async (slug: string): Promise<PostRow | undefined> => {
-    const board = open.find((item) => item.slug === slug)
-    return board && (await loadRows(ctx, eq(posts.boardId, board.id), { limit: 1 }))[0]
-  }
-  const sermon = await newest('sermon')
-  const poem = await newest('poem')
+  const [settings, all, events, files] = await Promise.all([readSettings(ctx.db), listBoards(ctx), listUpcomingPublic(ctx, 4), readSettingFiles(ctx.db)])
+  const words = await Promise.all(readable(ctx.actor, all).filter((board) => board.group === 'word')
+    .map(async (board): Promise<{ board: Board; row?: PostRow }> => ({ board, row: (await loadRows(ctx, eq(posts.boardId, board.id), { limit: 1 }))[0] })))
+  const newest = (slug: string) => words.find((item) => item.board.slug === slug)?.row
+  const sermon = newest('sermon')
+  const poem = newest('poem')
   const [poemBody] = poem ? await ctx.db.select({ bodyHtml: posts.bodyHtml }).from(posts).where(eq(posts.id, poem.id)) : []
   const { hero, worship, welcome } = settings
   const primary = worship.items.find((item) => item.isPrimary)
@@ -72,15 +69,20 @@ export async function getHome(ctx: Ctx): Promise<HomeData> {
       ...(hero.line1 && { line1: hero.line1 }), ...(hero.line2 && { line2: hero.line2 }), ...(hero.intro && { intro: hero.intro }),
       ...(hero.verse && { verse: hero.verse }), ...(hero.verseRef && { verseRef: hero.verseRef }),
     },
-    nextSunday: nextSunday(ctx.now),
+    today: kstDate(ctx.now), nextSunday: nextSunday(ctx.now),
     ...(primary?.weekday !== undefined && { primaryWorshipDate: nextWeekday(ctx.now, primary.weekday) }),
     ...(primary && { primaryWorship: primary }), otherWorship: worship.items.filter((item) => item !== primary),
     ...(sermon && { sermon: { title: sermon.title, href: sermon.href, createdAt: sermon.createdAt, excerpt: sermon.excerpt ?? '' } }),
     ...(poem && { poem: { title: poem.title, href: poem.href, stanzas: toStanzas(poemBody?.bodyHtml ?? '') } }),
+    words: words.map(({ board, row }) => ({
+      slug: board.slug, name: board.name, href: boardHref(board.slug),
+      ...(row && { latest: { title: row.title, href: row.href, createdAt: row.createdAt, ...(row.excerpt && { excerpt: row.excerpt }), ...(row.thumb && { thumb: row.thumb }) } }),
+    })),
+    ...(files.photos[0] && { photo: toPhoto(files.photos[0], `${CHURCH_NAME}, 사진 1`) }),
     practices: all.filter((board) => board.group === 'practice' && canReadIntro(ctx.actor, board)).map(toPractice),
-    events: await listUpcomingPublic(ctx, 3),
+    events,
     ...(welcome.html && { welcomeHtml: welcome.html }),
-    church: await churchInfo(ctx, settings),
+    church: await churchInfo(ctx, settings, Promise.resolve(files)),
   }
 }
 

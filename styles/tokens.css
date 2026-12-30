@@ -20,6 +20,8 @@
   --disabled-bg: #e8ecf0;
   --disabled-ink: #5d6873;
   --focus: #1b5fc4;
+  --deep: #0a1530;      /* 어두운 구역 */
+  --deep-soft: #b4c1d8;
 
   /* 글자: 고딕 하나로, 굵기와 크기로만 위계를 만든다 */
   --sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;

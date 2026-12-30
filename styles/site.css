@@ -37,14 +37,18 @@ dialog.menu { width: 100%; max-width: none; height: 100%; max-height: none; marg
 .menu nav p { min-height: var(--tap); display: flex; align-items: center; color: var(--ink-soft); }
 .menu .foot { display: grid; gap: 12px; padding: 0 var(--gutter) 40px; }
 
-footer.foot-site { padding: clamp(48px, 7vw, 96px) 0 48px; }
-.foot-site .wrap { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: end; justify-content: space-between; }
-.foot-site .mark { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.06em; }
-.foot-site p, .foot-site address { margin-top: 8px; color: var(--ink-soft); }
-.foot-site ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
-.foot-site li a, .foot-site address a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.foot-site li a { color: var(--ink-soft); }
-.foot-site a:hover { color: var(--link); }
+footer.foot-site { padding: clamp(56px, 7vw, 104px) 0 48px; background: var(--deep); color: #fff; --focus: #fff; }
+.foot-site nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px; }
+.foot-site h2 { font-size: 1.125rem; color: inherit; }
+.foot-site nav p { color: var(--deep-soft); }
+.foot-site :is(li a, h2 a, address a) { display: inline-flex; align-items: center; min-height: var(--tap); }
+.foot-site li a, .foot-site address { color: var(--deep-soft); }
+.foot-site a:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.foot-site .base { display: flex; flex-wrap: wrap; gap: 16px 56px; align-items: end; justify-content: space-between; margin-top: clamp(40px, 5vw, 72px); padding: 32px 72px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.foot-site .base ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.foot-site .mark { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.05em; }
+.foot-site .mark:hover { text-decoration: none; }
+.foot-site .mark img { padding: 6px 10px; border-radius: 10px; background: #fff; height: 52px; }
 .not-home { margin-top: auto; }
 
 dialog.confirm { width: min(440px, calc(100vw - 40px)); border: 0; border-radius: 24px; padding: 28px; color: var(--ink); background: var(--paper); box-shadow: 0 24px 60px -20px rgba(16, 22, 28, 0.45); }
@@ -52,4 +56,5 @@ dialog.confirm::backdrop { background: rgba(16, 22, 28, 0.45); }
 dialog.confirm .acts { margin-top: 24px; justify-content: flex-end; }
 
 @media (max-width: 68.81125em) { .head .wrap { gap: 18px; } .gnb > ul { gap: 0; } .gnb .topic { padding-left: 8px; } .account { gap: 12px; } }
+@media (max-width: 47.99875em) { .foot-site nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-site { padding-bottom: 88px !important; } }
 @media (max-width: 63.99875em) { .gnb, .account { display: none; } .menu-btn { display: block; } .head .mark, .menu .mark { font-size: 1.25rem; } .mark img { height: 32px; } }

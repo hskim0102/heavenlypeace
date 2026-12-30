@@ -15,7 +15,7 @@ export default async function Page() {
   const tel = church.phone && `tel:${church.phone.replace(/[^\d+]/g, '')}`
   return (
     <>
-      <PageTop title="예배와 오시는 길" narrow />
+      <PageTop title="예배와 오시는 길" scene="dawn" />
       <div className="wrap pad"><div className="narrow" style={{ display: 'grid', gap: 56 }}>
         <section aria-labelledby="h-when">
           <h2 className="h2" id="h-when" style={{ marginBottom: 12 }}>예배 시간</h2>

@@ -100,13 +100,17 @@ export type Worship = { name: string; time: string; place: string; isPrimary: bo
 export type ChurchInfo = { name: '하늘평화교회'; address?: string; phone?: string; email?: string; mapUrl?: string; logo?: ImageRef }
 export type HomeData = {
   hero: { line1?: string; line2?: string; intro?: string; verse?: string; verseRef?: string }
+  today: DateOnly
   nextSunday: DateOnly // 주일 당일이면 그날. 대표 예배의 날짜로 쓰지 않는다
   primaryWorshipDate?: DateOnly // 대표 예배의 가장 가까운 날짜(오늘 포함). 요일을 모르면 없음
   primaryWorship?: Worship; otherWorship: Worship[]
   sermon?: { title: string; href: string; createdAt: IsoDateTime; excerpt: string }
   poem?: { title: string; href: string; stanzas: string[][] }
+  words: WordCard[] // 말씀 묶음의 게시판과 새 글. 글이 없어도 게시판은 보인다
+  photo?: Photo // 관리자가 올린 교회 사진의 첫 장
   practices: PracticeItem[]; events: EventItem[]; welcomeHtml?: string; church: ChurchInfo
 }
+export type WordCard = { slug: string; name: string; href: string; latest?: Pick<PostRow, 'title' | 'href' | 'createdAt' | 'excerpt' | 'thumb'> }
 export type PracticeItem = { slug: string; name: string; href: string; introExcerpt?: string }
 export type AboutData = { introHtml?: string; pastorName?: string; pastorGreetingHtml?: string; photos: Photo[] }
 export type WorshipData = { worship: Worship[]; church: ChurchInfo; welcomeHtml?: string }

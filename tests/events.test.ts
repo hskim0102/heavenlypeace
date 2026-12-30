@@ -23,6 +23,7 @@ test('오늘과 이번 달은 한국 시간이다', async () => {
   expect(await calendar.getEventsPage(s.as('guest', now), {})).toMatchObject({ month: '2027-01', today: '2027-01-01' })
   const home = await site.getHome(s.as('guest', now))
   expect(home.events.map((event) => event.title)).toEqual(['오늘'])
+  expect(home.today).toBe('2027-01-01')
 })
 
 test.each([
